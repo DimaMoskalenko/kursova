@@ -15,6 +15,11 @@ public class DbConfig {
         this.password = password;
     }
 
+    public static String envOrDefault(String key, String fallback) {
+        String val = System.getenv(key);
+        return (val == null || val.isBlank()) ? fallback : val.trim();
+    }
+
     public Connection getConnection() throws SQLException {
         return DriverManager.getConnection(url, user, password);
     }

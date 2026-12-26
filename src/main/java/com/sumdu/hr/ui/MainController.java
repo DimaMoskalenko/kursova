@@ -26,10 +26,10 @@ import java.util.Optional;
 public class MainController {
     private final Stage stage;
 
-    private final TextField hostField = new TextField("localhost");
-    private final TextField portField = new TextField("5432");
-    private final TextField dbField = new TextField("hr_coursework");
-    private final TextField userField = new TextField("postgres");
+    private final TextField hostField = new TextField(DbConfig.envOrDefault("DB_HOST", "localhost"));
+    private final TextField portField = new TextField(DbConfig.envOrDefault("DB_PORT", "5432"));
+    private final TextField dbField = new TextField(DbConfig.envOrDefault("DB_NAME", "hr_coursework"));
+    private final TextField userField = new TextField(DbConfig.envOrDefault("DB_USER", "postgres"));
     private final PasswordField passField = new PasswordField();
 
     private final TextField searchPositionField = new TextField();
